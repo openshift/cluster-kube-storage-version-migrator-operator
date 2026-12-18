@@ -58,6 +58,7 @@ spec:
             drop:
             - ALL
           runAsUser: 1001
+          readOnlyRootFilesystem: true
       priorityClassName: system-cluster-critical
       tolerations:
         - key: node-role.kubernetes.io/master
