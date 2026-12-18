@@ -46,11 +46,14 @@ spec:
             drop:
             - ALL
           runAsUser: 1001
+          readOnlyRootFilesystem: true
         volumeMounts:
           - mountPath: /var/run/configmaps/config
             name: config
           - mountPath: /var/run/secrets/serving-cert
             name: serving-cert
+          - mountPath: /tmp
+            name: tmp
         env:
         - name: IMAGE
           value: quay.io/openshift/origin-kube-storage-version-migrator:v4.4
@@ -61,6 +64,8 @@ spec:
         - name: OPERAND_IMAGE_VERSION
           value: "0.0.1-snapshot"
       volumes:
+        - name: tmp
+          emptyDir: {}
         - name: serving-cert
           secret:
             secretName: serving-cert
