@@ -81,8 +81,8 @@ func TestMigratorPDBSelector(t *testing.T) {
 	}
 	if pdb.Spec.MaxUnavailable == nil ||
 		pdb.Spec.MaxUnavailable.Type != intstr.Int ||
-		pdb.Spec.MaxUnavailable.IntVal != 1 ||
+		pdb.Spec.MaxUnavailable.IntVal != 2 ||
 		pdb.Spec.MinAvailable != nil {
-		t.Error("expected maxUnavailable: 1 and no minAvailable")
+		t.Error("expected maxUnavailable: 2 and no minAvailable")
 	}
 }

@@ -4,7 +4,7 @@ metadata:
   name: migrator
   namespace: openshift-kube-storage-version-migrator
 spec:
-  maxUnavailable: 1
+  maxUnavailable: 2
   selector:
     matchLabels:
       app: migrator
